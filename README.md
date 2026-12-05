@@ -80,9 +80,7 @@ These are screenshots of NowToThen Branding itself. The Windows surfaces inside 
 
 ## EULA
 
-The following EULA is also supplied separately in [LICENSE.txt](LICENSE.txt).
-
-NOWTOTHEN BRANDING
+se the NOWTOTHEN BRANDING
 END USER LICENSE AGREEMENT
 Version 0.1.0
 
@@ -146,4 +144,4 @@ If a provision is unenforceable, the remaining provisions continue to apply to t
 
 END OF AGREEMENT
 
-
+see EULA in [LICENSE.txt](LICENSE.txt).
