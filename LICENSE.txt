@@ -1,0 +1,64 @@
+NOWTOTHEN BRANDING
+END USER LICENSE AGREEMENT
+Version 0.1.0
+
+PLEASE READ THIS AGREEMENT BEFORE INSTALLING OR USING NOWTOTHEN BRANDING.
+
+By installing, launching, or using the Software, you agree to this Agreement.
+
+1. PARTIES AND SCOPE
+
+This Agreement is between the copyright holder of NowToThen Branding ("Publisher") and the person or organization installing or using it ("you"). It applies to the NowToThen Branding application, its original documentation, and original materials supplied with it ("Software"). It does not replace the separate licenses for third-party components.
+
+2. LIMITED LICENSE
+
+Subject to this Agreement, the Publisher grants you a limited, non-exclusive, non-transferable license to install and use an unmodified copy of the Software for your personal or internal organizational use. You may keep a reasonable backup copy of the official release package for your own recovery.
+
+No ownership is transferred. All rights not expressly granted are reserved by the Publisher and the applicable rights holders.
+
+3. RESTRICTIONS
+
+Except where applicable law does not allow a restriction, you may not:
+
+- sell, rent, sublicense, publish, mirror, or distribute the Software or release package;
+- modify the Software, remove its notices, or create derivative works;
+- reverse engineer, decompile, or disassemble the Software;
+- use the Software or its source code to create or distribute a competing or derivative product; or
+- use any Publisher marks in a way that suggests endorsement.
+
+No license to source code is granted by this Agreement. If source files are visible in a public repository, that access alone does not grant permission to copy, compile, modify, or redistribute them. Any separate written license from the Publisher controls where applicable.
+
+4. THIRD-PARTY SOFTWARE AND MATERIALS
+
+Qt libraries, plugins, and other third-party components are not licensed by this Agreement. Their own licenses and notices govern. If those terms conflict with this Agreement, the third-party terms govern that component.
+
+Microsoft names, logos, Windows artwork, and other third-party materials remain the property of their respective rights holders. This Agreement grants no rights to those materials.
+
+5. SYSTEM MODIFICATIONS AND YOUR RESPONSIBILITY
+
+The Software can change Windows registry values and replace a Windows system DLL. These changes can affect Windows display labels, system servicing, and application behavior. They do not convert the installed operating system into another Windows release.
+
+You are responsible for having authority to make changes to the computer, maintaining independent backups, reviewing the program's backup and restore information, and deciding whether to restart Windows or Explorer. System Restore availability depends on Windows configuration and policy. The Publisher does not guarantee that every change can be reversed or that Windows will retain a modified file.
+
+6. TERM AND TERMINATION
+
+This Agreement remains in effect until terminated. It terminates automatically if you materially violate it. On termination, stop using the Software and delete copies you control, except for copies you must retain by law or that remain subject to a separate license.
+
+7. DISCLAIMER OF WARRANTY
+
+To the maximum extent permitted by law, the Software is provided "AS IS" and "AS AVAILABLE," without express or implied warranties, including warranties of merchantability, fitness for a particular purpose, and non-infringement. The Publisher does not warrant that the Software will be error-free, compatible with every Windows installation, or able to restore every system change.
+
+8. LIMITATION OF LIABILITY
+
+To the maximum extent permitted by law, the Publisher is not liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of data, system availability, profits, or business. Nothing in this Agreement limits liability that applicable law does not permit to be limited.
+
+9. PRIOR LICENSES AND CHANGES
+
+This Agreement applies to copies distributed with it. It does not revoke rights already granted under a separate license for a copy distributed earlier. The Publisher may provide different terms with a later release; those terms apply only as stated for that release.
+
+10. GENERAL
+
+If a provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law. This Agreement does not limit non-waivable rights provided by applicable law.
+
+END OF AGREEMENT
+
