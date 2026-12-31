@@ -1,6 +1,6 @@
 # NowToThen Branding v0.2.0
 
-**Current release:** v0.2.0 · **Platform:** Windows x64 · **License:** Proprietary (see [LICENSE.txt](LICENSE.txt))
+**Release version:** v0.2.0 · **Platform:** Windows x64 · **License:** Proprietary (see [LICENSE.txt](LICENSE.txt))
 
 NowToThen Branding is a Windows customization utility for managing selected Windows identity and branding values, Winver banner resources, wallpapers, Windows System Protection, Explorer preferences, desktop icons, and an embedded UEFI boot-logo workflow.
 
@@ -8,7 +8,7 @@ NowToThen Branding is a Windows customization utility for managing selected Wind
 
 ## Download
 
-Use the [GitHub Releases page](https://github.com/sonicFanTech/NowToThen-Branding/releases) for the compiled Windows package. Keep the complete extracted release folder together; the application uses the Qt runtime, plugins, helper DLLs, firmware payload, artwork, and documentation in their packaged locations.
+Compiled Windows packages are distributed through the [GitHub Releases page](https://github.com/sonicFanTech/NowToThen-Branding/releases). The v0.2.0 release entry will contain the compiled package and its release assets once published. Keep the complete extracted release folder together; the application uses the Qt runtime, plugins, helper DLLs, firmware payload, artwork, and documentation in their packaged locations.
 
 See the [v0.2.0 release notes](RELEASE_NOTES-v0.2.0.md) for the full change summary.
 
