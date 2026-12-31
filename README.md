@@ -59,7 +59,7 @@ NowToThen Branding is independent software. Third-party components retain their 
 
 | Component | Use in NowToThen Branding | Project and license information |
 |---|---|---|
-| **Qt 6.10.2** | Qt Core and Qt Widgets user interface; runtime libraries and plugins | [Qt licensing](https://doc.qt.io/qt-6/licensing.html) · [Qt open-source information](https://www.qt.io/development/open-source) |
+| **Qt 6.10.2** | Qt Core and Qt Widgets user interface; runtime libraries and plugins | [Qt licensing](https://doc.qt.io/qt-6.10/licensing.html) · [Qt open-source information](https://www.qt.io/development/open-source) |
 | **HackBGRT v2.6.0** | Upstream firmware-side EFI application used by the boot-logo feature | [Upstream source](https://github.com/Metabolix/HackBGRT) · [MIT license](ThirdPartyNotices/HackBGRT-MIT-LICENSE.txt) |
 | **GNU-EFI** | Pinned UEFI headers, definitions, and link/runtime support used when building HackBGRT | [Upstream source and license information](https://github.com/rhboot/gnu-efi) · [NTOT third-party notice index](THIRD-PARTY-NOTICES.md) |
 | **LLVM Clang and LLD** | Build-time compiler and linker for the x64 EFI application; not included in the NTOT runtime | [LLVM project](https://llvm.org/) · [LLVM license](https://llvm.org/LICENSE.txt) |
