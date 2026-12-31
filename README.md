@@ -8,9 +8,15 @@ NowToThen Branding is a Windows customization utility for managing selected Wind
 
 ## Download
 
-Compiled Windows packages are distributed through the [GitHub Releases page](https://github.com/sonicFanTech/NowToThen-Branding/releases). The v0.2.0 release entry will contain the compiled package and its release assets once published. Keep the complete extracted release folder together; the application uses the Qt runtime, plugins, helper DLLs, firmware payload, artwork, and documentation in their packaged locations.
+Get the compiled Windows package from the [v0.2.0 GitHub Release](https://github.com/sonicFanTech/NowToThen-Branding/releases/tag/v0.2.0), or use the [direct ZIP download](https://github.com/sonicFanTech/NowToThen-Branding/releases/download/v0.2.0/NTOTB_v0.2.0.zip).
+
+Keep the complete extracted release folder together. The application uses the Qt runtime, plugins, helper DLLs, firmware payload, artwork, and documentation in their packaged locations.
 
 See the [v0.2.0 release notes](RELEASE_NOTES-v0.2.0.md) for the full change summary.
+
+## Source availability
+
+NowToThen Branding is proprietary, closed-source software. The application is distributed as a compiled release package; source code, Visual Studio project files, and build instructions are not provided. This repository contains the product documentation, release information, screenshots, EULA, and third-party notices.
 
 ## Features
 
