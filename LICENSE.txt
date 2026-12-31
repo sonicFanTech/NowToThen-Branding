@@ -1,6 +1,6 @@
 NOWTOTHEN BRANDING
 END USER LICENSE AGREEMENT
-Version 0.1.0
+Version 0.2.0
 
 PLEASE READ THIS AGREEMENT BEFORE INSTALLING OR USING NOWTOTHEN BRANDING.
 
@@ -61,4 +61,3 @@ This Agreement applies to copies distributed with it. It does not revoke rights 
 If a provision is unenforceable, the remaining provisions continue to apply to the extent permitted by law. This Agreement does not limit non-waivable rights provided by applicable law.
 
 END OF AGREEMENT
-
