@@ -39,26 +39,6 @@ The application requires administrator access for machine-wide changes. Back up 
 - **System Restore** depends on Windows System Protection, restore-point policy, available shadow storage, and Windows itself. NTOT's local receipts are metadata only; Windows stores the actual restore-point data.
 - **Windows identity edits** affect selected display/identity values only. They do not convert one Windows version into another.
 
-## Build from source
-
-The repository contains the Visual Studio solution and build scripts. The standard package build uses **MSBuild**; it does not use CMake, qmake, or nmake.
-
-### Requirements
-
-- Qt 6.10.2 for MSVC x64 (the default path is `C:\Qt\6.10.2\msvc2022_64`; set `QTDIR` to override it).
-- Visual Studio 2026 with the MSVC C++ x64 toolset and MSBuild.
-- Git for Windows, LLVM Clang, and LLD for the embedded x64 UEFI application. The first build fetches the pinned source and GNU-EFI headers and therefore needs internet access.
-- Microsoft Visual C++ x64 Redistributable on target systems.
-
-### Build steps
-
-1. Open a regular Command Prompt or an x64 Visual Studio Developer Command Prompt.
-2. Set `QTDIR` if Qt is installed outside the default directory.
-3. Run `Scripts\Build-Release-Package.cmd`.
-4. The completed package is staged under `Build\NowToThen-Branding-v0.2.0`.
-
-The root `NowToThen.Branding.exe` is the only user-facing executable. The Qt UI runs in-process from `bin\NowToThen.Branding.UI.dll`; native helper DLLs and Qt runtime files remain under `bin`.
-
 ## Third-party projects, tools, and licensing
 
 NowToThen Branding is independent software. Third-party components retain their own copyrights, notices, and license terms; this project's EULA does not replace those terms.
@@ -67,10 +47,10 @@ NowToThen Branding is independent software. Third-party components retain their 
 |---|---|---|
 | **Qt 6.10.2** | Qt Core and Qt Widgets user interface; runtime libraries and plugins | [Qt licensing](https://doc.qt.io/qt-6.10/licensing.html) · [Qt open-source information](https://www.qt.io/development/open-source) |
 | **HackBGRT v2.6.0** | Upstream firmware-side EFI application used by the boot-logo feature | [Upstream source](https://github.com/Metabolix/HackBGRT) · [MIT license](ThirdPartyNotices/HackBGRT-MIT-LICENSE.txt) |
-| **GNU-EFI** | Pinned UEFI headers, definitions, and link/runtime support used when building HackBGRT | [Upstream source and license information](https://github.com/rhboot/gnu-efi) · [NTOT third-party notice index](THIRD-PARTY-NOTICES.md) |
-| **LLVM Clang and LLD** | Build-time compiler and linker for the x64 EFI application; not included in the NTOT runtime | [LLVM project](https://llvm.org/) · [LLVM license](https://llvm.org/LICENSE.txt) |
-| **Git / Git for Windows** | Build-time source retrieval for the pinned HackBGRT and GNU-EFI sources; not needed to run NTOT | [Git for Windows](https://gitforwindows.org/) · [Git license](https://github.com/git/git/blob/master/COPYING) |
-| **Microsoft Visual Studio / MSVC / Windows SDK** | Build toolchain and Windows API headers/libraries | [Visual Studio license terms](https://visualstudio.microsoft.com/license-terms/) · [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) |
+| **GNU-EFI** | UEFI headers, definitions, and link/runtime support used by the included HackBGRT firmware payload | [Upstream source and license information](https://github.com/rhboot/gnu-efi) · [NTOT third-party notice index](THIRD-PARTY-NOTICES.md) |
+| **LLVM Clang and LLD** | Compiler and linker used to produce the embedded x64 EFI payload; not included in the NTOT runtime | [LLVM project](https://llvm.org/) · [LLVM license](https://llvm.org/LICENSE.txt) |
+| **Git / Git for Windows** | Release-preparation tool used to retrieve pinned third-party components; not needed to run NTOT | [Git for Windows](https://gitforwindows.org/) · [Git license](https://github.com/git/git/blob/master/COPYING) |
+| **Microsoft Visual Studio / MSVC / Windows SDK** | Development toolchain and Windows API headers/libraries; not included in the NTOT runtime | [Visual Studio license terms](https://visualstudio.microsoft.com/license-terms/) · [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) |
 | **Microsoft Visual C++ Redistributable** | Microsoft runtime component required on target systems | [Supported Visual C++ Redistributable downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) |
 | **Microsoft Windows APIs** | Registry, Win32 file/security, WMI, System Restore, Shell, Explorer, and firmware/BCD operations | [System Restore WMI documentation](https://learn.microsoft.com/en-us/windows/win32/sr/configuring-system-restore) |
 
