@@ -1,83 +1,79 @@
-# NowToThen Branding
+# NowToThen Branding v0.2.0
 
-**Release:** v0.1.0  
-**Platform:** Windows  
-**License:** Proprietary; see [EULA](LICENSE.txt).
+**Current release:** v0.2.0 · **Platform:** Windows x64 · **License:** Proprietary (see [LICENSE.txt](LICENSE.txt))
 
-NowToThen Branding edits Windows branding labels and version identity values, with custom in-app previews for Winver, Settings > About, and desktop version information. The previews are drawn by the program; they are not live Windows dialogs.
+NowToThen Branding is a Windows customization utility for managing selected Windows identity and branding values, Winver banner resources, wallpapers, Windows System Protection, Explorer preferences, desktop icons, and an embedded UEFI boot-logo workflow.
 
-It is intended for experimentation with Windows branding and prerelease identities, including Longhorn. Changing these labels does **not** turn the installed operating system into another Windows release, change its kernel, or make software compatible with that release.
+> **Important:** The Winver, Settings → About, and desktop screens shown by the application are custom previews, not live Windows dialogs. Changing Windows identity labels does not change the installed Windows kernel, operating-system binaries, or actual Windows release.
 
-## Use
+## Download
 
-1. Download the complete v0.1.0 release package and keep the executable, Qt runtime DLLs, and plugin folders together.
-2. Start NowToThen Branding and accept the Windows administrator prompt.
-3. Choose a preset or edit the Text branding and Windows identity values.
-4. Review the custom Winver, Settings > About, and desktop previews.
-5. Create or confirm a backup, then apply the changes. Use the Settings tab to choose whether Windows or Explorer should restart automatically, prompt you, or not restart.
-6. Use Backup & restore to review or restore saved registry snapshots. Use Winver resources to back up, replace, or restore the banner.
+Use the [GitHub Releases page](https://github.com/sonicFanTech/NowToThen-Branding/releases) for the compiled Windows package. Keep the complete extracted release folder together; the application uses the Qt runtime, plugins, helper DLLs, firmware payload, artwork, and documentation in their packaged locations.
 
-The program keeps its settings in `NTOT_SETTTINGS.ini` beside the executable. Backups are stored beside it in `Backup and Restore`; run it from a folder where it can write those files.
+See the [v0.2.0 release notes](RELEASE_NOTES-v0.2.0.md) for the full change summary.
 
-### System changes
+## Features
 
-The program requires administrator access. Registry identity edits can affect what Windows and some applications display, but they do not change the installed OS binaries or kernel version.
+- **Windows identity and branding:** edit supported product/version labels, owner and organization values, OEM information, build identity fields, and historical presets.
+- **In-app previews:** review the selected identity in custom Winver, Settings → About, and desktop mockups.
+- **Winver banner resources:** inspect, back up, replace, and restore the supported Basebrd.dll bitmap resources with validation and recovery metadata.
+- **Wallpaper management:** browse the included gallery, select custom images, apply wallpapers, match wallpapers to presets, and restore the saved original wallpaper.
+- **Windows System Restore:** inspect restore points, create and request restore operations, manage drive protection and shadow storage, and keep local metadata receipts separate from Windows-managed restore-point data.
+- **UEFI boot logo:** manage an embedded HackBGRT-based firmware application, image conversion, configuration, installation, updates, diagnostics, and removal.
+- **Windows Extras:** manage current-user File Explorer preferences and desktop system icons, with original-value capture, rollback, and restore support.
+- **Backup & Restore:** manage registry, system-branding, wallpaper, Windows Extras, and restore-receipt data with category-specific and full-restore operations.
+- **Application settings:** Light and Dark themes, categorized settings navigation, restart preferences, and persistent operation progress.
 
-Winver banner replacement edits `C:\Windows\Branding\Basebrd\basebrd.dll`, a signed Windows system DLL. Before staging a replacement or restore, the program saves an untouched DLL copy, the banner BMP resources, and the file's original security information. It validates the staged bitmap data and provides restore operations. Windows servicing may replace a modified DLL with the stock version, and a failed security restoration may require administrator recovery. Keep the backups and maintain a separate recovery plan before changing system files.
+## Safety and system requirements
 
-System Restore points depend on Windows System Protection and Windows restore-point policies. If Windows refuses a requested restore point, the program reports the failure and asks whether to continue with a local registry backup; you can cancel instead.
+The application requires administrator access for machine-wide changes. Back up important data and keep an independent recovery path before changing system files or firmware settings.
 
-## v0.1.0 Features
+- **Winver banner replacement** changes the signed Windows system file `C:\Windows\Branding\Basebrd\basebrd.dll`. Windows servicing may replace a modified copy. NTOT creates and validates backups, but no software can guarantee recovery on every Windows installation.
+- **UEFI boot-logo installation** requires x64 UEFI firmware and Secure Boot disabled for the included unsigned EFI payload. Installation is blocked when BitLocker/device-encryption protection is active or its state cannot be confirmed Off. Keep the recovery key available and use the dry-run checks before changing the boot path.
+- **System Restore** depends on Windows System Protection, restore-point policy, available shadow storage, and Windows itself. NTOT's local receipts are metadata only; Windows stores the actual restore-point data.
+- **Windows identity edits** affect selected display/identity values only. They do not convert one Windows version into another.
 
-- **Text branding:** edit the product/version labels, registered owner and organization, and OEM support information.
-- **Windows identity:** edit version, build, update revision, release/build lab, edition, and installation type values.
-- **Presets:** identities spanning Windows NT 4.0, Windows 2000/XP/Server 2003, Longhorn prereleases, Vista, Windows 7/8/8.1, and Windows 10/11 releases and previews.
-- **Custom UI previews:** in-app Winver, Settings > About, and desktop versioning mockups. Windows 10 styling is the default; Windows 11 preview styling is selectable.
-- **Desktop version information:** enable or disable the existing Windows desktop version watermark.
-- **Winver banner tools:** inspect Windows branding resources and replace or restore the confirmed Basebrd.dll bitmap resources (#123, #1123, and #2123). The program saves the original DLL and exported BMPs before a change.
-- **Backups and settings:** create registry snapshots, request a restore point before changes, configure sign-in startup, and choose restart behavior for Windows and Explorer.
-- **Embedded artwork:** preview logos and wallpaper artwork are compiled into the application. Windows 95–98 uses a solid-color preview.
-- **About page:** view the release version, included features, and Winver banner file information.
+## Build from source
 
-## Planned Upcoming Features
+The repository contains the Visual Studio solution and build scripts. The standard package build uses **MSBuild**; it does not use CMake, qmake, or nmake.
 
-These controls appear disabled in v0.1.0 and do not change Windows:
+### Requirements
 
-| Feature | v0.1.0 status |
-| --- | --- |
-| **Boot Logo** | Disabled. A future implementation is planned around HackBGRT; HackBGRT files are not included in this release. |
-| **Wallpaper assignment** | The embedded wallpaper gallery works, but setting a wallpaper is disabled. |
-| **Automatic wallpaper selection** | Disabled and off by default; planned to match the wallpaper to the selected Windows identity. |
-| **Desktop watermark customization** | Custom watermark text and position are disabled. The basic enable/disable switch is available under Windows identity. |
-| **More Windows extras** | The Extras page is a coming-soon UI for additional options; its controls are disabled. |
+- Qt 6.10.2 for MSVC x64 (the default path is `C:\Qt\6.10.2\msvc2022_64`; set `QTDIR` to override it).
+- Visual Studio 2026 with the MSVC C++ x64 toolset and MSBuild.
+- Git for Windows, LLVM Clang, and LLD for the embedded x64 UEFI application. The first build fetches the pinned source and GNU-EFI headers and therefore needs internet access.
+- Microsoft Visual C++ x64 Redistributable on target systems.
 
-## Screenshots
+### Build steps
 
-These are screenshots of NowToThen Branding itself. The Windows surfaces inside the Previews tab are custom program drawings, not screenshots of live Windows dialogs.
+1. Open a regular Command Prompt or an x64 Visual Studio Developer Command Prompt.
+2. Set `QTDIR` if Qt is installed outside the default directory.
+3. Run `Scripts\Build-Release-Package.cmd`.
+4. The completed package is staged under `Build\NowToThen-Branding-v0.2.0`.
 
-<img src="Screenshots/01-overview.jpg" alt="NowToThen Branding overview" width="900">
+The root `NowToThen.Branding.exe` is the only user-facing executable. The Qt UI runs in-process from `bin\NowToThen.Branding.UI.dll`; native helper DLLs and Qt runtime files remain under `bin`.
 
-<table>
-  <tr>
-    <td><strong>About page</strong><br><img src="Screenshots/07-about.jpg" alt="About NowToThen Branding showing version 0.1.0" width="560"></td>
-    <td><strong>Winver preview</strong><br><img src="Screenshots/02-winver-preview.jpg" alt="Custom Winver preview in the app" width="560"></td>
-  </tr>
-  <tr>
-    <td><strong>Settings About preview</strong><br><img src="Screenshots/04-settings-about.jpg" alt="Custom Windows Settings About preview in the app" width="560"></td>
-    <td><strong>Desktop versioning preview</strong><br><img src="Screenshots/05-desktop-versioning.jpg" alt="Custom desktop versioning preview in the app" width="560"></td>
-  </tr>
-  <tr>
-    <td><strong>Embedded wallpaper gallery</strong><br><img src="Screenshots/03-wallpapers.jpg" alt="Embedded Windows wallpaper gallery with disabled assignment buttons" width="560"></td>
-    <td><strong>Planned Extras UI</strong><br><img src="Screenshots/06-extras-coming-soon.jpg" alt="Disabled coming-soon Windows Extras controls" width="560"></td>
-  </tr>
-</table>
+## Third-party projects, tools, and licensing
 
-## Credits
+NowToThen Branding is independent software. Third-party components retain their own copyrights, notices, and license terms; this project's EULA does not replace those terms.
 
-- **NowToThen Branding** is an independent project built with C++ and Qt Widgets.
-- **Qt** is provided by The Qt Company and other Qt contributors. Qt libraries and plugins distributed with the application have license terms separate from this EULA. Review the [Qt licensing information](https://doc.qt.io/qt-6/licensing.html) and include the notices and materials required for the specific Qt distribution used.
-- Windows names, logos, screenshots, and wallpaper artwork belong to Microsoft or their respective rights holders and are used as identification and preview material. NowToThen Branding is not affiliated with or endorsed by Microsoft.
+| Component | Use in NowToThen Branding | Project and license information |
+|---|---|---|
+| **Qt 6.10.2** | Qt Core and Qt Widgets user interface; runtime libraries and plugins | [Qt licensing](https://doc.qt.io/qt-6/licensing.html) · [Qt open-source information](https://www.qt.io/development/open-source) |
+| **HackBGRT v2.6.0** | Upstream firmware-side EFI application used by the boot-logo feature | [Upstream source](https://github.com/Metabolix/HackBGRT) · [MIT license](ThirdPartyNotices/HackBGRT-MIT-LICENSE.txt) |
+| **GNU-EFI** | Pinned UEFI headers, definitions, and link/runtime support used when building HackBGRT | [Upstream source and license information](https://github.com/rhboot/gnu-efi) · [NTOT third-party notice index](THIRD-PARTY-NOTICES.md) |
+| **LLVM Clang and LLD** | Build-time compiler and linker for the x64 EFI application; not included in the NTOT runtime | [LLVM project](https://llvm.org/) · [LLVM license](https://llvm.org/LICENSE.txt) |
+| **Git / Git for Windows** | Build-time source retrieval for the pinned HackBGRT and GNU-EFI sources; not needed to run NTOT | [Git for Windows](https://gitforwindows.org/) · [Git license](https://github.com/git/git/blob/master/COPYING) |
+| **Microsoft Visual Studio / MSVC / Windows SDK** | Build toolchain and Windows API headers/libraries | [Visual Studio license terms](https://visualstudio.microsoft.com/license-terms/) · [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) |
+| **Microsoft Visual C++ Redistributable** | Microsoft runtime component required on target systems | [Supported Visual C++ Redistributable downloads](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) |
+| **Microsoft Windows APIs** | Registry, Win32 file/security, WMI, System Restore, Shell, Explorer, and firmware/BCD operations | [System Restore WMI documentation](https://learn.microsoft.com/en-us/windows/win32/sr/configuring-system-restore) |
 
-## EULA
+The GNU-EFI source contains file-specific copyright and licensing statements. Review the upstream source headers and `README.gnuefi` for the exact terms applicable to each file. Qt modules and plugins may have different licensing requirements depending on the distribution; include the specific notices required for the Qt package used to build and distribute the release.
 
-see EULA in [LICENSE.txt](LICENSE.txt).
+Windows names, logos, screenshots, and wallpaper artwork belong to Microsoft or their respective rights holders. NowToThen Branding is not affiliated with or endorsed by Microsoft, The Qt Company, or the HackBGRT upstream author.
+
+## Project documents
+
+- [End User License Agreement](LICENSE.txt)
+- [v0.2.0 release notes](RELEASE_NOTES-v0.2.0.md)
+- [Third-party notices and license links](THIRD-PARTY-NOTICES.md)
