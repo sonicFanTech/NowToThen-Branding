@@ -8,7 +8,7 @@ NowToThen Branding v0.2.0 uses the third-party projects, tools, and Microsoft co
 
 Qt Core and Qt Widgets provide the application's interface and supporting functions. The distributed Qt libraries and plugins remain subject to their applicable Qt license terms. Licensing may vary by module and distribution; review the terms and required notices for the exact Qt package used.
 
-- [Qt licensing information](https://doc.qt.io/qt-6/licensing.html)
+- [Qt licensing information](https://doc.qt.io/qt-6.10/licensing.html)
 - [Qt open-source information](https://www.qt.io/development/open-source)
 
 ### HackBGRT v2.6.0
